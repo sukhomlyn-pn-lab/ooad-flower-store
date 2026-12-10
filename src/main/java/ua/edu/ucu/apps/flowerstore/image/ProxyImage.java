@@ -2,15 +2,23 @@ package ua.edu.ucu.apps.flowerstore.image;
 
 import java.nio.file.Path;
 
-/** TODO: a virtual proxy for RealImage: load the real image on the first display, and only once. */
+/** Virtual proxy for {@link RealImage}: loads the real image lazily on first display. */
 public class ProxyImage implements MyImage {
+    private final Path path;
+    private RealImage realImage;
 
     public ProxyImage(Path path) {
-        // TODO
+        if (path == null) {
+            throw new IllegalArgumentException("path must not be null");
+        }
+        this.path = path;
     }
 
     @Override
     public String display() {
-        throw new UnsupportedOperationException("TODO");
+        if (realImage == null) {
+            realImage = new RealImage(path);
+        }
+        return realImage.display();
     }
 }
